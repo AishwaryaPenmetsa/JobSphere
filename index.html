@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JobSphere 2.0</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                JobSphere
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#jobs">Jobs</a></li>
+                <li><a href="#companies">Companies</a></li>
+                <li><a href="#saved">Saved Jobs</a></li>
+            </ul>
+            <div class="user-area" id="userArea">
+                <button id="themeToggleBtn" class="icon-btn" title="Toggle Theme" aria-label="Toggle theme">🌙</button>
+                <button id="postJobBtn" class="post-btn">➕ Post a Job</button>
+                <button id="loginBtn" class="login-btn">Login</button>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-left">
+            <h1>Land Your <span>Dream Job</span> Faster</h1>
+            <p>
+                Explore thousands of opportunities from leading companies around the world. Filter by category, search by title or company, and apply instantly.
+            </p>
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Search jobs, companies...">
+                <button id="searchBtn">Search</button>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-card">
+                    <h3>1000+</h3>
+                    <p>Active Jobs</p>
+                </div>
+                <div class="stat-card">
+                    <h3>5000+</h3>
+                    <p>Candidates</p>
+                </div>
+                <div class="stat-card">
+                    <h3>50+</h3>
+                    <p>Companies</p>
+                </div>
+                <div class="stat-card">
+                    <h3>95%</h3>
+                    <p>Success Rate</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-right">
+            <div class="glass-card">
+                <h2>🚀 Career Growth</h2>
+                <p>
+                    Connect with top recruiters and discover exciting opportunities that match your potential.
+                </p>
+                <div class="glass-features">
+                    <span>💼 Top Companies</span>
+                    <span>📈 Fast Hiring</span>
+                    <span>⭐ Premium Jobs</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="featured-companies" id="companies">
+        <h2>Featured Companies</h2>
+        <div class="companies-grid">
+            <div class="company-card" id="google-company">
+                <h3 class="google-text">Google</h3>
+                <p>120 Open Roles</p>
+            </div>
+            <div class="company-card" id="microsoft-company">
+                <h3 class="microsoft-text">Microsoft</h3>
+                <p>95 Open Roles</p>
+            </div>
+            <div class="company-card" id="amazon-company">
+                <h3 class="amazon-text">Amazon</h3>
+                <p>150 Open Roles</p>
+            </div>
+            <div class="company-card" id="deloitte-company">
+                <h3 class="deloitte-text">Deloitte</h3>
+                <p>80 Open Roles</p>
+            </div>
+            <div class="company-card" id="infosys-company">
+                <h3 class="infosys-text">Infosys</h3>
+                <p>200 Open Roles</p>
+            </div>
+            <div class="company-card" id="tcs-company">
+                <h3 class="tcs-text">TCS</h3>
+                <p>180 Open Roles</p>
+            </div>
+        </div>
+    </section>
+  
+    <section class="categories">
+        <button class="category-btn active" data-category="All">All Jobs</button>
+        <button class="category-btn" data-category="IT">IT</button>
+        <button class="category-btn" data-category="Marketing">Marketing</button>
+        <button class="category-btn" data-category="Design">Design</button>
+        <button class="category-btn" data-category="Finance">Finance</button>
+        <button class="category-btn" data-category="HR">HR</button>
+        <button class="category-btn" data-category="Data Science">Data Science</button>
+    </section>
+
+    <main class="main-content">
+        <section class="jobs-section" id="jobs">
+            <div class="section-header">
+                <h2>Latest Job Openings</h2>
+                <p>Total Jobs: <span id="jobCount">0</span></p>
+            </div>
+
+            <div class="jobs-dashboard">
+                <div id="jobsContainer" class="jobs-container">
+                    <!-- Loaded dynamically -->
+                </div>
+
+                <aside class="saved-sidebar" id="saved">
+                    <h2>⭐ Saved Jobs</h2>
+                    <div id="savedJobsList">
+                        <!-- Loaded dynamically -->
+                    </div>
+                </aside>
+            </div>
+        </section>
+    </main>
+
+    <section class="skills-section">
+        <h2>🔥 Top Skills in Demand</h2>
+        <div class="skills-grid">
+            <div class="skill-card" onclick="scrollToJobs()">🐍 Python</div>
+            <div class="skill-card" onclick="scrollToJobs()">🤖 AI & Machine Learning</div>
+            <div class="skill-card" onclick="scrollToJobs()">📊 Data Science</div>
+            <div class="skill-card" onclick="scrollToJobs()">💻 Web Development</div>
+            <div class="skill-card" onclick="scrollToJobs()">☁️ Cloud Computing</div>
+            <div class="skill-card" onclick="scrollToJobs()">🔒 Cyber Security</div>
+        </div>
+    </section>
+
+    <section class="why-and-chat">
+        <div class="why-us">
+            <h2>Why Choose JobSphere?</h2>
+            <div class="why-grid">
+                <div class="why-card">
+                    <h3>⚡ Fast Hiring</h3>
+                    <p>Connect with recruiters quickly and apply in seconds with our optimized application funnel.</p>
+                </div>
+                <div class="why-card">
+                    <h3>💼 Top Companies</h3>
+                    <p>Access exclusive opportunities from leading technology and financial institutions worldwide.</p>
+                </div>
+                <div class="why-card">
+                    <h3>🎯 Career Guidance</h3>
+                    <p>Get instant resume suggestions, key skill recommendations, and interview preparation using our AI.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="ai-chat">
+            <h2>🤖 JobSphere AI Assistant</h2>
+            <div class="chat-box">
+                <div class="chat-messages">
+                    <div class="chat-bubble ai">Hi! Ask me about jobs, skills, or careers.</div>
+                </div>
+            </div>
+            <div class="chat-suggestions">
+                <span class="suggestion-chip">Resume Tips</span>
+                <span class="suggestion-chip">Interview Prep</span>
+                <span class="suggestion-chip">In-demand Skills</span>
+                <span class="suggestion-chip">Python Career</span>
+            </div>
+            <div class="chat-input">
+                <input type="text" id="chatInput" placeholder="Ask a career question...">
+                <button id="sendBtn">Send</button>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 JobSphere. All Rights Reserved. Designed by Aishwarya Penmetsa.</p>
+    </footer>
+
+    <!-- Job Application Modal -->
+    <div id="applyModal" class="modal">
+        <div class="modal-content">
+            <span id="closeApply" class="close">&times;</span>
+            <h2 id="applyTitle">Apply for Job</h2>
+            <form id="applyForm">
+                <input type="text" placeholder="Full Name" required>
+                <input type="email" placeholder="Email" required>
+                <input type="tel" placeholder="Phone Number" required>
+                <input type="url" placeholder="Resume Link" required>
+                <button type="submit">Submit Application</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span id="closeLogin" class="close">&times;</span>
+            <h2>Login / Signup</h2>
+            <form id="loginForm">
+                <input type="text" id="username" placeholder="Username" required>
+                <input type="password" id="password" placeholder="Password" required>
+                <button type="submit">Continue</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Job Details Modal -->
+    <div id="jobDetailsModal" class="modal">
+        <div class="modal-content">
+            <span id="closeDetails" class="close">&times;</span>
+            <h2 id="detailsTitle">Job Details</h2>
+            <div class="job-detail-tags" id="detailsTags"></div>
+            <div class="job-detail-section">
+                <h4>Company</h4>
+                <p id="detailsCompany"></p>
+            </div>
+            <div class="job-detail-section">
+                <h4>Location</h4>
+                <p id="detailsLocation"></p>
+            </div>
+            <div class="job-detail-section">
+                <h4>Salary</h4>
+                <p id="detailsSalary"></p>
+            </div>
+            <div class="job-detail-section">
+                <h4>Description</h4>
+                <p id="detailsDescription"></p>
+            </div>
+            <div class="job-detail-section">
+                <h4>Requirements</h4>
+                <p id="detailsRequirements"></p>
+            </div>
+            <div class="job-detail-actions">
+                <button id="detailsApplyBtn" class="apply-btn">Apply Now</button>
+                <button id="detailsBookmarkBtn" class="bookmark-btn">☆ Save Job</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Post a Job Modal -->
+    <div id="postJobModal" class="modal">
+        <div class="modal-content">
+            <span id="closePostJob" class="close">&times;</span>
+            <h2>Post a New Job</h2>
+            <form id="postJobForm">
+                <input type="text" id="postTitle" placeholder="Job Title (e.g. Node.js Developer)" required>
+                <input type="text" id="postCompany" placeholder="Company Name" required>
+                <select id="postCategory" required>
+                    <option value="" disabled selected>Select Category</option>
+                    <option value="IT">IT</option>
+                    <option value="Marketing">Marketing</option>
+                    <option value="Design">Design</option>
+                    <option value="Finance">Finance</option>
+                    <option value="HR">HR</option>
+                    <option value="Data Science">Data Science</option>
+                </select>
+                <input type="text" id="postLocation" placeholder="Location (e.g. Remote, Bangalore)" required>
+                <input type="text" id="postSalary" placeholder="Salary Package (e.g. ₹10-15 LPA)" required>
+                <textarea id="postDescription" placeholder="Job Description..." rows="4" required></textarea>
+                <textarea id="postRequirements" placeholder="Job Requirements (comma-separated)..." rows="3" required></textarea>
+                <button type="submit">Publish Job</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
